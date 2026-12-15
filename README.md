@@ -19,6 +19,10 @@ A full-stack inventory and order management application built with React, TypeSc
 
 ## Demo Screenshots
 
+### Create Account
+
+![Create account page](docs/screenshots/00-create-account.png)
+
 ### Login
 
 ![Login page](docs/screenshots/01-login.png)
