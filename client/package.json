@@ -19,5 +19,9 @@
   "devDependencies": {
     "@types/react": "^19.1.6",
     "@types/react-dom": "^19.1.5"
+  },
+  "optionalDependencies": {
+    "@rollup/rollup-linux-x64-gnu": "^4.71.0",
+    "@esbuild/linux-x64": "^0.25.12"
   }
 }

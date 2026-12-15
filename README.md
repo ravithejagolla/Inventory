@@ -71,6 +71,12 @@ The first server start creates a demo administrator:
 
 Public registration always creates an `EMPLOYEE` account. Employees can create and cancel orders; only Admin users can confirm pending orders.
 
+For submission, include these credentials in the README or in the demo-video description. The live login credentials are:
+
+| Role | Email | Password |
+|---|---|---|
+| Admin | `inventoryadmin@gmail.com` | `admin@123` |
+
 ## API Overview
 
 | Method | Endpoint | Access |
