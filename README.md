@@ -113,4 +113,16 @@ npm run build
 npm start
 ```
 
+## Render Deployment
+
+Use these service settings:
+
+```text
+Build Command: npm ci && npm run build
+Start Command: npm start
+Root Directory: server
+```
+
+Set `MONGODB_URI`, `MONGODB_DATABASE`, `JWT_SECRET`, and `CLIENT_ORIGIN` as Render environment variables. Do not upload or commit `server/.env`.
+
 Import `postman_collection.json` into Postman for example API requests.
