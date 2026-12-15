@@ -1,5 +1,10 @@
 # Inventory and Order Management System
 
+## Deployed URLs
+
+- Frontend: https://inventorymanagementa.netlify.app/
+- Backend API: https://inventory-uxr2.onrender.com
+
 A full-stack inventory and order management application built with React, TypeScript, Express, and MongoDB.
 
 ## Features
@@ -18,6 +23,7 @@ A full-stack inventory and order management application built with React, TypeSc
 server/
   src/
     config/          # Environment configuration
+    controllers/     # HTTP request and business handlers
     database/        # MongoDB connection and seed logic
     middleware/      # Authentication and error middleware
     routes/          # API route modules
