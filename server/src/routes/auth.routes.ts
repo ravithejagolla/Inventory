@@ -1,7 +1,7 @@
 import express from 'express';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
-import { validate, auth, JWT_SECRET } from '../middleware.js';
+import { validate, auth, JWT_SECRET } from '../middleware/middleware.js';
 import { registerSchema, loginSchema } from '../validators/schemas.js';
 import { getDatabase } from '../database/mongodb.js';
 

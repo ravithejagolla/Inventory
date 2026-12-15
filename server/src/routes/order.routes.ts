@@ -1,6 +1,6 @@
 import express from 'express';
 import { ObjectId } from 'mongodb';
-import { auth, validate } from '../middleware.js';
+import { auth, validate } from '../middleware/middleware.js';
 import { orderSchema } from '../validators/schemas.js';
 import { getDatabase, mongoClient } from '../database/mongodb.js';
 
@@ -13,6 +13,7 @@ router.get('/', auth(), async (_req: any, res: any) => {
   res.json(orders.map((order: any) => ({
     ...order,
     id: order._id.toString(),
+    orderNumber: order.orderNumber || `ORD-${order._id.toString().slice(-6).toUpperCase()}`,
     items: order.items.map((item: any) => ({ ...item, id: item.productId.toString(), product: item.product })),
     createdBy: order.createdBy
   })));
@@ -21,6 +22,7 @@ router.get('/', auth(), async (_req: any, res: any) => {
 router.post('/', auth(), validate(orderSchema), async (req: any, res: any) => {
   const db = getDatabase();
   let orderId: any;
+  let orderNumber: string;
   await mongoClient.withSession(async (session: any) => {
     await session.withTransaction(async () => {
       const merged = new Map<string, number>();
@@ -34,8 +36,12 @@ router.post('/', auth(), validate(orderSchema), async (req: any, res: any) => {
         total += Number(product.price) * quantity;
         lines.push({ productId: product._id, quantity, unitPrice: Number(product.price), product: { id: product._id.toString(), name: product.name, sku: product.sku } });
       }
+      const newOrderId = new ObjectId();
+      orderNumber = `ORD-${newOrderId.toString().slice(-6).toUpperCase()}`;
       const result = await db.collection('orders').insertOne({
+        _id: newOrderId,
         status: 'PENDING', totalAmount: total,
+        orderNumber,
         createdBy: { id: req.user.id, name: req.user.name, email: req.user.email },
         items: lines, createdAt: now(), updatedAt: now()
       }, { session });

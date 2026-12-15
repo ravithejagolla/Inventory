@@ -15,7 +15,7 @@ export default function CreateOrderPage() {
       await api.post('/orders', { items });
       setMessage('Order created and waiting for confirmation.');
       setLines([{ productId: '', quantity: 1 }]);
-    } catch (err: any) { setMessage(err.response?.data?.error || 'Unable to create order'); }
+    } catch (err: any) { setMessage(err.response?.data?.message || err.response?.data?.error || 'Unable to create order'); }
   };
 
   return (
@@ -25,7 +25,7 @@ export default function CreateOrderPage() {
           <div className="order-line" key={index}>
             <select value={line.productId} onChange={(e) => setLines(lines.map((item, i) => i === index ? { ...item, productId: e.target.value } : item))}>
               <option value="">Select product</option>
-              {products.map((product) => <option key={product.id} value={product.id}>{product.name} — ${Number(product.price).toFixed(2)} ({product.stock} available)</option>)}
+              {products.map((product) => <option key={product.id} value={product.id}>{product.name} — ₹{Number(product.price).toFixed(2)} ({product.stock} available)</option>)}
             </select>
             <input type="number" min="1" value={line.quantity} onChange={(e) => setLines(lines.map((item, i) => i === index ? { ...item, quantity: Number(e.target.value) } : item))} />
             <button type="button" className="danger" onClick={() => setLines(lines.filter((_, i) => i !== index))}>Remove</button>

@@ -28,7 +28,7 @@ export default function ProductsPage({ isAdmin }: { isAdmin: boolean }) {
           <tbody>{items.map((product) => (
             <tr key={product.id}>
               <td>{product.name}</td><td>{product.sku}</td><td>{product.category}</td>
-              <td>${Number(product.price).toFixed(2)}</td>
+              <td>₹{Number(product.price).toFixed(2)}</td>
               <td className={product.stock <= product.lowStockThreshold ? 'low' : ''}>{product.stock}</td>
               {isAdmin && <td>
                 <button className="small" onClick={() => { setEditing(product); setShowForm(true); }}>Edit</button>
@@ -46,29 +46,37 @@ export default function ProductsPage({ isAdmin }: { isAdmin: boolean }) {
 function ProductForm({ product, onClose, onSaved }: { product: Product | null; onClose: () => void; onSaved: () => void }) {
   const [form, setForm] = useState({
     name: product?.name || '', sku: product?.sku || '', category: product?.category || '',
-    description: product?.description || '', price: product?.price || 0, stock: product?.stock || 0,
-    lowStockThreshold: product?.lowStockThreshold || 10
+    description: product?.description || '',
+    price: product ? String(product.price) : '',
+    stock: product ? String(product.stock) : '',
+    lowStockThreshold: product ? String(product.lowStockThreshold) : '10'
   });
   const submit = async (event: FormEvent) => {
     event.preventDefault();
     try {
-      if (product) await api.put(`/products/${product.id}`, form);
-      else await api.post('/products', form);
+      const payload = {
+        ...form,
+        price: Number(form.price),
+        stock: Number(form.stock),
+        lowStockThreshold: Number(form.lowStockThreshold)
+      };
+      if (product) await api.put(`/products/${product.id}`, payload);
+      else await api.post('/products', payload);
       onSaved();
-    } catch (err: any) { alert(err.response?.data?.error || 'Unable to save product'); }
+    } catch (err: any) { alert(err.response?.data?.message || err.response?.data?.error || 'Unable to save product'); }
   };
-  const set = (key: string, value: string | number) => setForm((old) => ({ ...old, [key]: value }));
+  const set = (key: string, value: string) => setForm((old) => ({ ...old, [key]: value }));
   return (
     <div className="modal-backdrop"><form className="card modal" onSubmit={submit}>
       <h2>{product ? 'Edit product' : 'Add product'}</h2>
-      <input placeholder="Name" value={form.name} onChange={(e) => set('name', e.target.value)} required />
-      <input placeholder="SKU" value={form.sku} onChange={(e) => set('sku', e.target.value)} required />
-      <input placeholder="Category" value={form.category} onChange={(e) => set('category', e.target.value)} required />
-      <textarea placeholder="Description" value={form.description} onChange={(e) => set('description', e.target.value)} />
+      <label>Product name<input placeholder="e.g. Laptop" value={form.name} onChange={(e) => set('name', e.target.value)} required /></label>
+      <label>SKU<input placeholder="e.g. LAP-001" value={form.sku} onChange={(e) => set('sku', e.target.value)} required /></label>
+      <label>Category<input placeholder="e.g. Electronics" value={form.category} onChange={(e) => set('category', e.target.value)} required /></label>
+      <label>Description<textarea placeholder="Optional product details" value={form.description} onChange={(e) => set('description', e.target.value)} /></label>
       <div className="form-grid">
-        <input type="number" min="0" step="0.01" placeholder="Price" value={form.price} onChange={(e) => set('price', Number(e.target.value))} required />
-        <input type="number" min="0" placeholder="Stock" value={form.stock} onChange={(e) => set('stock', Number(e.target.value))} required />
-        <input type="number" min="0" placeholder="Low-stock threshold" value={form.lowStockThreshold} onChange={(e) => set('lowStockThreshold', Number(e.target.value))} required />
+        <label>Price (₹)<input type="number" min="0" step="0.01" placeholder="0.00" value={form.price} onChange={(e) => set('price', e.target.value)} required /></label>
+        <label>Available stock<input type="number" min="0" step="1" placeholder="Enter available quantity" value={form.stock} onChange={(e) => set('stock', e.target.value)} required /></label>
+        <label>Low-stock alert at<input type="number" min="0" step="1" placeholder="10" value={form.lowStockThreshold} onChange={(e) => set('lowStockThreshold', e.target.value)} required /></label>
       </div>
       <div className="actions"><button type="button" className="secondary" onClick={onClose}>Cancel</button><button type="submit">Save</button></div>
     </form></div>

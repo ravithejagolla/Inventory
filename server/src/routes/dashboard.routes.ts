@@ -1,5 +1,5 @@
 import express from 'express';
-import { auth } from '../middleware.js';
+import { auth } from '../middleware/middleware.js';
 import { getDatabase } from '../database/mongodb.js';
 
 const router = express.Router();

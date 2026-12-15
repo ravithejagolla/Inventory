@@ -1,6 +1,6 @@
 import express from 'express';
 import { ObjectId } from 'mongodb';
-import { auth, validate } from '../middleware.js';
+import { auth, validate } from '../middleware/middleware.js';
 import { productSchema } from '../validators/schemas.js';
 import { getDatabase } from '../database/mongodb.js';
 

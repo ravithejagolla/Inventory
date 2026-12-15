@@ -9,7 +9,7 @@ export default function DashboardPage() {
     ['Products', data.totalProducts], ['Orders', data.totalOrders],
     ['Pending', data.pendingOrders], ['Completed', data.completedOrders],
     ['Low stock', data.lowStockProducts],
-    ['Revenue', `$${Number(data.totalOrderRevenue).toFixed(2)}`]
+    ['Revenue', `₹${Number(data.totalOrderRevenue).toFixed(2)}`]
   ];
   return (
     <section>

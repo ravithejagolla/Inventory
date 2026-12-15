@@ -1,5 +1,5 @@
 import jwt from 'jsonwebtoken';
-import { env } from './config/env.js';
+import { env } from '../config/env.js';
 
 export const JWT_SECRET = env.jwtSecret;
 
@@ -25,9 +25,14 @@ export function validate(schema: any) {
   return (req, res, next) => {
     const result = schema.safeParse(req.body);
     if (!result.success) {
+      const details = result.error.issues.map((issue: any) => ({
+        field: issue.path.length ? issue.path.join('.') : 'body',
+        message: issue.message
+      }));
       return res.status(400).json({
-        error: 'Validation failed',
-        details: result.error.flatten()
+        error: 'VALIDATION_ERROR',
+        message: details.map((detail: any) => `${detail.field}: ${detail.message}`).join('; '),
+        details
       });
     }
     req.validatedBody = result.data;

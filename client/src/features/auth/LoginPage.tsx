@@ -19,7 +19,7 @@ export default function LoginPage({ onLogin }: { onLogin: (auth: AuthState) => v
       const { data } = await api.post(path, body);
       onLogin(data);
     } catch (err: any) {
-      setError(err.response?.data?.error || 'Unable to authenticate');
+      setError(err.response?.data?.message || err.response?.data?.error || 'Unable to authenticate');
     }
   };
 

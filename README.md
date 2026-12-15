@@ -62,18 +62,19 @@ client/
 
 The API runs at `http://localhost:5000`.
 
-The first server start creates a demo administrator:
+The first server start seeds an administrator from environment variables:
 
-- Email: `inventoryadmin@gmail.com`
-- Password: `admin@123`
+```env
+ADMIN_NAME=Admin Name
+ADMIN_EMAIL=your-admin@example.com
+ADMIN_PASSWORD=your-secure-admin-password
+```
+
+Set these values in `server/.env` for local development or in the deployment environment settings. Startup creates the configured Admin when missing and updates the password and role for that email on later starts.
 
 Public registration always creates an `EMPLOYEE` account. Employees can create and cancel orders; only Admin users can confirm pending orders.
 
-For submission, include these credentials in the README or in the demo-video description. The live login credentials are:
-
-| Role | Email | Password |
-|---|---|---|
-| Admin | `inventoryadmin@gmail.com` | `admin@123` |
+For submission, add the actual `ADMIN_EMAIL` and `ADMIN_PASSWORD` values used for the deployed environment to the demo-video description or submission notes.
 
 ## API Overview
 
@@ -124,5 +125,14 @@ Root Directory: server
 ```
 
 Set `MONGODB_URI`, `MONGODB_DATABASE`, `JWT_SECRET`, and `CLIENT_ORIGIN` as Render environment variables. Do not upload or commit `server/.env`.
+
+Configure Render's Health Check Path as `/health`. The endpoint responds with:
+
+```json
+{
+  "status": "ok",
+  "timestamp": "2026-12-15T00:00:00.000Z"
+}
+```
 
 Import `postman_collection.json` into Postman for example API requests.

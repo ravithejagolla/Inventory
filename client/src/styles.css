@@ -35,11 +35,20 @@ table { width: 100%; border-collapse: collapse; } th, td { text-align: left; pad
 .small { padding: 6px 9px; margin-right: 6px; }.danger { background: #dc2626; }.secondary { background: #64748b; }
 .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,.45); display: grid; place-items: center; }
 .modal { width: min(520px, calc(100vw - 32px)); display: flex; flex-direction: column; gap: 12px; }
+.modal label { display: flex; flex-direction: column; gap: 6px; color: #475569; font-size: 13px; font-weight: 600; }
 .form-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .order-form { display: flex; flex-direction: column; gap: 12px; max-width: 760px; }
 .order-line { display: grid; grid-template-columns: 1fr 100px 80px; gap: 8px; }
 .order-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
-.order-card p { color: #64748b; }.order-card ul { min-height: 48px; }
+.order-count { color: #64748b; background: #e2e8f0; border-radius: 999px; padding: 6px 10px; font-size: 13px; }
+.order-card { display: flex; flex-direction: column; min-height: 280px; }
+.order-head div { display: flex; flex-direction: column; gap: 3px; }
+.order-label { color: #64748b; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+.order-meta, .order-customer { margin: 8px 0 0; color: #64748b; }
+.order-customer { margin-bottom: 12px; }
+.order-items { border-top: 1px solid #edf0f4; border-bottom: 1px solid #edf0f4; margin: 4px 0 14px; padding: 6px 0; }
+.order-item { display: flex; justify-content: space-between; padding: 7px 0; }
+.order-footer { margin-top: auto; }
 .status { border-radius: 999px; padding: 5px 9px; font-size: 12px; }.status.pending { background: #fef3c7; color: #92400e; }.status.completed { background: #dcfce7; color: #166534; }.status.cancelled { background: #e2e8f0; color: #475569; }
 .loading { padding: 32px; }
 @media (max-width: 760px) { .app-shell { grid-template-columns: 1fr; } aside { min-height: auto; } aside nav { flex-direction: row; flex-wrap: wrap; } .logout { margin: 12px 0 0; } .stats { grid-template-columns: repeat(2, 1fr); } section { padding: 20px 16px; } main header { padding: 0 16px; } .order-line { grid-template-columns: 1fr; } .form-grid { grid-template-columns: 1fr; } }

@@ -27,6 +27,7 @@ export interface OrderItem {
 
 export interface Order {
   id: string;
+  orderNumber?: string;
   status: 'PENDING' | 'COMPLETED' | 'CANCELLED';
   totalAmount: number;
   items: OrderItem[];
