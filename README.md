@@ -24,8 +24,6 @@ server/
     validators/      # Zod request schemas
     app.ts           # Express application composition
     server.ts        # Process startup and shutdown
-  database/
-    migrations/      # MongoDB index migration
 client/
   src/
     app/             # Application composition
