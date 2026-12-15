@@ -7,13 +7,23 @@ export default function ProductsPage({ isAdmin }: { isAdmin: boolean }) {
   const [category, setCategory] = useState('');
   const [editing, setEditing] = useState<Product | null>(null);
   const [showForm, setShowForm] = useState(false);
+  const [deleteTarget, setDeleteTarget] = useState<Product | null>(null);
+  const [deleting, setDeleting] = useState(false);
   const load = () => api.get('/products', { params: { search, category, limit: 100 } }).then(({ data }) => setItems(data.items));
   useEffect(() => { load(); }, [search, category]);
 
-  const remove = async (id: string) => {
-    if (!confirm('Delete this product?')) return;
-    await api.delete(`/products/${id}`);
-    load();
+  const remove = async () => {
+    if (!deleteTarget) return;
+    setDeleting(true);
+    try {
+      await api.delete(`/products/${deleteTarget.id}`);
+      setDeleteTarget(null);
+      load();
+    } catch (err: any) {
+      alert(err.response?.data?.message || err.response?.data?.error || 'Unable to delete product');
+    } finally {
+      setDeleting(false);
+    }
   };
 
   return (
@@ -32,13 +42,30 @@ export default function ProductsPage({ isAdmin }: { isAdmin: boolean }) {
               <td className={product.stock <= product.lowStockThreshold ? 'low' : ''}>{product.stock}</td>
               {isAdmin && <td>
                 <button className="small" onClick={() => { setEditing(product); setShowForm(true); }}>Edit</button>
-                <button className="danger small" onClick={() => remove(product.id)}>Delete</button>
+                <button className="danger small" onClick={() => setDeleteTarget(product)}>Delete</button>
               </td>}
             </tr>
           ))}</tbody>
         </table>
       </div>
       {showForm && <ProductForm product={editing} onClose={() => setShowForm(false)} onSaved={() => { setShowForm(false); load(); }} />}
+      {deleteTarget && (
+        <div className="modal-backdrop" role="presentation" onMouseDown={(event) => {
+          if (event.target === event.currentTarget) setDeleteTarget(null);
+        }}>
+          <div className="card delete-modal" role="dialog" aria-modal="true" aria-labelledby="delete-product-title">
+            <div className="delete-icon" aria-hidden="true">!</div>
+            <h2 id="delete-product-title">Delete product?</h2>
+            <p>Are you sure you want to delete <strong>{deleteTarget.name}</strong>? This action cannot be undone.</p>
+            <div className="actions">
+              <button type="button" className="secondary" onClick={() => setDeleteTarget(null)} disabled={deleting}>Cancel</button>
+              <button type="button" className="danger" onClick={remove} disabled={deleting}>
+                {deleting ? 'Deleting...' : 'Delete'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

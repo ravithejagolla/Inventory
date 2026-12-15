@@ -17,6 +17,36 @@ A full-stack inventory and order management application built with React, TypeSc
 - Dashboard metrics and low-stock reporting
 - Responsive React dashboard
 
+## Demo Screenshots
+
+### Login
+
+![Login page](docs/screenshots/01-login.png)
+
+### Dashboard
+
+![Dashboard](docs/screenshots/02-dashboard.png)
+
+### Products
+
+![Product listing](docs/screenshots/03-products.png)
+
+### Add Product
+
+![Add product form](docs/screenshots/04-add-product.png)
+
+### Edit Product
+
+![Edit product form](docs/screenshots/05-edit-product.png)
+
+### Orders
+
+![Order listing](docs/screenshots/04-orders.png)
+
+### Create Order
+
+![Create order](docs/screenshots/05-create-order.png)
+
 ## Project Structure
 
 ```text
