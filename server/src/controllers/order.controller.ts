@@ -101,15 +101,7 @@ export async function cancelOrder(req: any, res: any) {
       const order = await db.collection('orders').findOne({ _id: orderId }, { session });
       if (!order) throw Object.assign(new Error('Order not found'), { status: 404 });
       if (order.status === 'CANCELLED') throw Object.assign(new Error('Order is already cancelled'), { status: 409 });
-      if (order.status === 'COMPLETED') {
-        for (const item of order.items) {
-          await db.collection('products').updateOne(
-            { _id: item.productId },
-            { $inc: { stock: item.quantity }, $set: { updatedAt: now() } },
-            { session }
-          );
-        }
-      }
+      if (order.status !== 'PENDING') throw Object.assign(new Error('Only pending orders can be cancelled'), { status: 409 });
       await db.collection('orders').updateOne(
         { _id: orderId },
         { $set: { status: 'CANCELLED', updatedAt: now() } },

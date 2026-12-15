@@ -25,7 +25,7 @@ export default function OrdersPage({ isAdmin }: { isAdmin: boolean }) {
             <b>₹{Number(order.totalAmount).toFixed(2)}</b>
             <div>
               {isAdmin && order.status === 'PENDING' && <button className="small" onClick={() => action(order.id, 'confirm')}>Confirm</button>}
-              <button className="danger small" onClick={() => action(order.id, 'cancel')} disabled={order.status === 'CANCELLED'}>Cancel</button>
+              {order.status === 'PENDING' && <button className="danger small" onClick={() => action(order.id, 'cancel')}>Cancel</button>}
             </div>
           </div>
         </div>
