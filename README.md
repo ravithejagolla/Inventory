@@ -24,8 +24,6 @@ server/
     validators/      # Zod request schemas
     app.ts           # Express application composition
     server.ts        # Process startup and shutdown
-  database/
-    migrations/      # MongoDB index migration
 client/
   src/
     app/             # Application composition
@@ -105,7 +103,7 @@ This prevents partial inventory updates and makes stock checks and deductions at
 
 ## Database
 
-MongoDB is configured through `MONGODB_URI` and `MONGODB_DATABASE`. Database indexes are created automatically at startup and are also documented in `server/database/migrations/001_mongodb_indexes.js`.
+MongoDB is configured through `MONGODB_URI` and `MONGODB_DATABASE`.
 
 ## Testing and Building
 
